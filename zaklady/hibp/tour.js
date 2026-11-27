@@ -5,7 +5,7 @@
    2. Na stránce Passwords prověří hesla z Pepova sešitu a dostane
       FLAG. Tvorba bezpečného hesla je až v navazujícím úkolu.
    Kroky, kde má student volně procházet stránku, nepoužívají
-   driver.js (ztmavil by stránku), ale panel „mise“ v rohu.
+   driver.js (ztmavil by stránku), ale panel rozhlédni se v rohu.
    Průvodce lze vypnout parametrem ?tour=0.
    ============================================================ */
 (function () {
