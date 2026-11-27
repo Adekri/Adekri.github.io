@@ -57,6 +57,33 @@ bezpečné placení…). Každý úkol je samostatná složka se statickými str
   **Lenka** (osobní odběr) jsou legitimní zprávy pro srovnání, bez odkazů.
   Odkaz na DPD se otevírá v nové záložce. Schránka má panel v rohu a popisky po
   otevření zprávy. Složka `bleskuryr/` už v úkolu není použitá (nic na ni nevede).
+- **overeni-odkazu/** – samostatná kopie zjednodušené schránky z `outlook/`
+  s e-maily z `CIS/outlook_clone/emails.json`. Odkazy ve zprávách se kliknutím
+  neotevírají (`script.js`, událost `ol:blocked`). Průvodce (panel v rohu, krok
+  v `sessionStorage`): zpráva **Správa majetku CIS** → najet myší na odkazy →
+  pravým tlačítkem zkopírovat `tinyurl.com/majetek-0vereni` (pokračuje se
+  tlačítkem, kopírování stránka nepozná; nabídka podle prohlížeče převzatá
+  z `photoshop/tour.js`) → simulace VirusTotal
+  v `overeni-odkazu/virustotal/` (kopie `zaklady/virustotal`, nová záložka,
+  vlastní `tour.js`, kroky 5–12). Simulaci výrazně neoznačovat (žádný štítek),
+  stačí zmínka v prvním kroku průvodce. Zneškodněnou adresu nevysvětlovat. Simulace zná dvě zprávy (`REPORTS` ve
+  `script.js`): zkrácený odkaz = 2/93 (Chong Lua Dao, SOCRadar) a v hlavičce
+  zneškodněný cíl `hxxps://rnicrosoft-login.com/` (obyčejný text, student ho
+  označí, zkopíruje a vloží do vyhledávání nahoře), cíl = 42/94 s komentáři komunity. Bez kvízu na techniku útočníka.
+  `FLAG(OverujKamOdkazVede)` je v závěrečném okně průvodce ve VT.
+  Žádná externí služba (IPVOID) se už nepoužívá.
+- **multifaktor/** – kopie stránky „Multifaktorové ověření“ z IS VUT (Můj účet).
+  Vzhled VUTIS musí odpovídat originálu: styly jsou původní scrapované soubory
+  ve `vutis/` (needitovat), vlastní doplňky jen v `styles.css`. Bootstrap JS se
+  nenačítá (jeho okna by držela fokus a nešlo by psát do telefonu); okna a
+  rozbalování přepíná `script.js` přes třídy Bootstrapu.
+  Student si nastaví biometrické ověření (okno Windows, místo prstu klik na
+  otisk) a ověřovací kódy. Telefon s aplikací Authenticator (`phone.js`) je přímo
+  na stránce: „skenování“ jen ověří, že je QR kód na stránce vidět (nebo jde klíč
+  opsat ručně), žádná schránka ani druhá záložka. Kódy jsou skutečné TOTP, QR kód
+  (`otpauth://`) jde naskenovat i opravdovou aplikací. Tajný klíč vzniká jednou za
+  načtení stránky. `FLAG(UmimNastavitMFA)` je v závěrečném okně průvodce.
+  Původní scrapovaná verze je v `trash/multifaktor-old/`.
 - **titaskin.com/** – podvodný e-shop; úkol na placení se chystá jako druhý
   průvodce přes parametr `?ukol=…`.
 - **facebook/** – vstup do úkolu „Podvodný e-shop“ (kroky 1–2 ve vlastním

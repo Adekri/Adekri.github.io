@@ -1,0 +1,662 @@
+/* Společný vzhled průvodce (driver.js) pro úkoly v adresáři zaklady.
+   Průvodce je ve stylu VUT (červená + písmo Vafle), aby se odlišil od stránek, které popisuje. 
+   Všechny položky začínají zk (jako základy) aby se netloukly s jinými defaultními
+   názvy objektů. */
+
+
+
+@font-face {
+    font-family: 'VafleVUT';
+    src: url('fonts/VAFLE_VUT_REGULAR.OTF') format('opentype');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'VafleVUT';
+    src: url('fonts/VAFLE_VUT_BOLD.OTF') format('opentype');
+    font-weight: 700;
+}
+
+:root {
+    --llm-primary: #E50000;
+    --llm-primary-hover: #CC0000;
+    --llm-text: #1a1a1a;
+    --llm-text-soft: #6b6b6b;
+    --llm-radius: 4px;
+}
+
+.driver-popover.llm-tour {
+    min-width: 300px;
+    max-width: 370px;
+    padding: 20px 22px 18px;
+    border-top: 5px solid var(--llm-primary);
+    border-radius: var(--llm-radius);
+    background: #ffffff;
+    color: var(--llm-text);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+}
+
+/* krok „rozhlédni se“: bublina v pravém dolním rohu, stránka zůstane neztmavená */
+.driver-popover.llm-tour.llm-corner {
+    position: fixed !important;
+    inset: auto 24px 24px auto !important;
+}
+
+/* okno průvodce vlevo dole; samotné nechá zvýraznění prvku, se llm-corner nahradí roh vpravo */
+.driver-popover.llm-tour.llm-left {
+    position: fixed !important;
+    inset: auto auto 24px 24px !important;
+}
+
+.driver-popover.llm-corner .driver-popover-arrow,
+.driver-popover.llm-left .driver-popover-arrow {
+    display: none;
+}
+
+.driver-overlay {
+    transition: opacity .3s;
+}
+
+body:has(.driver-popover.llm-corner) .driver-overlay {
+    opacity: 0 !important;
+}
+
+/* úzká varianta – vejde se vlevo od nabídky po kliknutí pravým tlačítkem */
+.driver-popover.llm-tour.llm-compact {
+    min-width: 0;
+    width: 250px;
+    padding: 16px;
+}
+
+.driver-popover.llm-tour.llm-compact .driver-popover-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.driver-popover.llm-tour * {
+    font-family: 'VafleVUT', "Segoe UI", system-ui, Arial, sans-serif;
+}
+
+.driver-popover.llm-tour .driver-popover-title {
+    /* titulek je prvek <header>, proto rušíme styly, které pro header mají samotné stránky */
+    display: block;
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--llm-text);
+}
+
+.driver-popover.llm-tour .driver-popover-description {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--llm-text);
+}
+
+.driver-popover.llm-tour .driver-popover-footer {
+    margin-top: 16px;
+}
+
+.driver-popover.llm-tour .driver-popover-progress-text {
+    font-size: 13px;
+    color: var(--llm-text-soft);
+}
+
+.driver-popover.llm-tour .driver-popover-footer button,
+.llm-btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: var(--llm-radius);
+    background: var(--llm-primary);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.driver-popover.llm-tour .driver-popover-footer button:hover,
+.llm-btn:hover {
+    background: var(--llm-primary-hover);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.llm-btn.llm-btn-light {
+    background: #eceef4;
+    color: var(--llm-text);
+}
+
+.llm-btn.llm-btn-light:hover {
+    background: #dcdfe9;
+    color: var(--llm-text);
+}
+
+.llm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.llm-tour kbd {
+    display: inline-block;
+    padding: 1px 7px;
+    border: 1px solid #b9bdca;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: #f7f8fb;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.llm-note {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--llm-text-soft);
+}
+
+.llm-note a,
+.llm-linkbtn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--llm-primary);
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.llm-warning {
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    border-left: 4px solid #e08a00;
+    border-radius: var(--llm-radius);
+    background: #fff4d6;
+    color: #6b4200;
+    font-weight: 700;
+    animation: llm-shake .35s;
+}
+
+/* zelená zpráva „našel jsi“ (úkol lingfluent) */
+.llm-success {
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    border-left: 4px solid #21a366;
+    border-radius: var(--llm-radius);
+    background: #eaf8f1;
+    color: #0f5132;
+    font-size: 15px;
+}
+
+/* odškrtávací seznam triků: název a pod ním menší nápověda */
+.llm-checklist.llm-tricks li {
+    align-items: flex-start;
+    line-height: 1.35;
+}
+
+.llm-checklist.llm-tricks small {
+    color: var(--llm-text-soft);
+    font-size: 14px;
+}
+
+/* napodobenina výsledků vyhledávání podle obrázku */
+.llm-results {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.llm-results li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eceef4;
+}
+
+.llm-results img {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--llm-radius);
+}
+
+.llm-results b {
+    display: block;
+    font-size: 15px;
+    line-height: 1.3;
+}
+
+.llm-results small {
+    color: #1a7f37;
+    font-size: 13px;
+}
+
+@keyframes llm-shake {
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+/* napodobenina nabídky po kliknutí pravým tlačítkem */
+.llm-menu {
+    margin: 12px 0 0;
+    padding: 5px;
+    list-style: none;
+    border: 1px solid #d5d8e2;
+    border-radius: 8px;
+    background: #fafbfd;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+    font-size: 14px;
+    color: #8a90a2;
+}
+
+.llm-menu li {
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.llm-menu li.llm-menu-sep {
+    height: 1px;
+    margin: 4px 6px;
+    padding: 0;
+    border-radius: 0;
+    background: #d5d8e2;
+}
+
+.llm-menu li.llm-menu-pick {
+    background: #0b4dda;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* adresa webu, na kterou má student kliknout */
+.llm-site-link {
+    display: block;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border: 2px solid var(--llm-primary);
+    border-radius: var(--llm-radius);
+    color: var(--llm-primary);
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: underline;
+}
+
+.llm-site-link:hover {
+    background: var(--llm-primary);
+    color: #ffffff;
+}
+
+/* vlajka */
+.llm-flag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 14px;
+    padding: 14px;
+    border: 2px dashed #21a366;
+    border-radius: var(--llm-radius);
+    background: #eaf8f1;
+}
+
+.llm-flag code {
+    font-family: Consolas, "Courier New", monospace !important;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f6b40;
+    word-break: break-all;
+    user-select: all;
+}
+
+.llm-address {
+    word-break: break-all;
+}
+
+.llm-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+.llm-list li {
+    margin-top: 4px;
+}
+
+.llm-chip {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9000;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: var(--llm-radius);
+    background: var(--llm-primary);
+    color: #ffffff;
+    font: 700 15px 'VafleVUT', "Segoe UI", system-ui, Arial, sans-serif;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+    cursor: pointer;
+}
+
+/* neviditelná oblast, kterou průvodce zvýrazní místo celého dlouhého seznamu */
+.llm-spot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+}
+
+/* driver.js prvky kvůli klávesnici zaměřuje; rámeček zaměření tu jen ruší, místo kliknutí už vymezuje výřez */
+.driver-active-element:focus,
+.driver-active-element:focus-visible,
+.driver-popover.llm-tour :focus,
+.driver-popover.llm-tour :focus-visible {
+    outline: none;
+}
+
+.llm-chip:hover {
+    background: var(--llm-primary-hover);
+}
+
+/* panel „mise“ – úkol v rohu, se stránkou jde přitom normálně pracovat */
+.llm-mission {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9000;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    padding: 16px 20px 18px;
+    border-top: 5px solid var(--llm-primary);
+    border-radius: var(--llm-radius);
+    background: #ffffff;
+    color: var(--llm-text);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .45);
+    font: 400 16px/1.5 'VafleVUT', "Segoe UI", system-ui, Arial, sans-serif;
+}
+
+.llm-mission * {
+    font-family: inherit;
+}
+
+/* panel jde přesunout táhnutím za záhlaví (llm/tour-drag.js) */
+.llm-mission-head {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.llm-mission.dragging {
+    opacity: .92;
+}
+
+.llm-mission.dragging .llm-mission-head {
+    cursor: grabbing;
+}
+
+.llm-mission-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.llm-mission-head b {
+    flex: 1;
+    font-size: 19px;
+    line-height: 1.25;
+}
+
+.llm-mission-head span {
+    font-size: 13px;
+    color: var(--llm-text-soft);
+}
+
+.llm-mission-toggle {
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    color: var(--llm-text-soft);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.llm-mission-body {
+    margin-top: 10px;
+}
+
+.llm-mission-body [data-message] .llm-warning {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+.llm-mission.collapsed .llm-mission-body {
+    display: none;
+}
+
+.llm-mission code {
+    font-family: Consolas, "Courier New", monospace;
+    font-weight: 700;
+}
+
+/* odškrtávací seznam (hesla ze sešitu, pravidla nového hesla) */
+.llm-checklist {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.llm-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #eceef4;
+}
+
+.llm-checklist li::before {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #b9bdca;
+    border-radius: 3px;
+}
+
+.llm-checklist li.done::before {
+    border-color: #21a366;
+    background: #21a366 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+.llm-checklist li.fail::before {
+    border-color: var(--llm-primary);
+    background: var(--llm-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+.llm-rules-head {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--llm-text-soft);
+}
+
+.llm-rules-head + .llm-checklist {
+    margin-top: 2px;
+}
+
+/* volitelná pravidla jsou menší a odškrtnutí je jen modré, nic se jimi nepodmiňuje */
+.llm-checklist.optional li {
+    padding: 4px 0;
+    font-size: 14px;
+    color: var(--llm-text-soft);
+}
+
+.llm-checklist.optional li::before {
+    width: 14px;
+    height: 14px;
+}
+
+.llm-checklist.optional li.done::before {
+    border-color: #4dabf7;
+    background-color: #4dabf7;
+    background-size: 11px;
+}
+
+.llm-count {
+    margin-left: auto;
+    color: var(--llm-primary);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* na telefonu se panel roztáhne přes šířku a nezabere víc než polovinu výšky */
+@media (max-width: 600px) {
+    .llm-mission {
+        right: 8px;
+        left: 8px;
+        bottom: 8px;
+        width: auto;
+        max-width: none;
+        max-height: 55vh;
+        overflow-y: auto;
+    }
+}
+
+/* text ke zkopírování kliknutím: tečkované podtržení a malá ikonka, po kliknutí „zkopírováno“ */
+.llm-copy {
+    position: relative;
+    border-bottom: 1px dotted currentColor;
+    cursor: copy;
+    white-space: nowrap;
+}
+
+.llm-copy::after {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 4px;
+    vertical-align: -1px;
+    opacity: .45;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231a1a1a' stroke-width='1.5'%3E%3Crect x='5.5' y='5.5' width='8' height='8' rx='1.5'/%3E%3Cpath d='M10.5 3.5v-1a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.llm-copy:hover::after {
+    opacity: .9;
+}
+
+.llm-copy.copied::before {
+    content: "✔ zkopírováno";
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 4px);
+    transform: translateX(-50%);
+    padding: 2px 7px;
+    border-radius: var(--llm-radius);
+    background: #21a366;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Pepův papírek s hesly (úkol HIBP) */
+.llm-postit {
+    position: relative;
+    width: 290px;
+    max-width: 100%;
+    margin: 18px auto 6px;
+    padding: 26px 12px 18px 16px;
+    background: linear-gradient(170deg, #fff59d, #ffe45c);
+    box-shadow: 0 14px 18px -12px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .15);
+    transform: rotate(-2deg);
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    line-height: 1.3;
+    color: #2b2b2b;
+}
+
+/* izolepa */
+.llm-postit::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 90px;
+    height: 26px;
+    transform: translateX(-50%) rotate(2deg);
+    background: rgba(255, 255, 255, .55);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+}
+
+.llm-postit * {
+    font-family: inherit;
+}
+
+.llm-postit-title {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.llm-postit ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.llm-postit li {
+    display: flex;
+    align-items: baseline;
+    column-gap: 5px;
+}
+
+.llm-postit .llm-copy {
+    border-bottom: 0;
+}
+
+.llm-postit li.leaked .llm-copy > span {
+    text-decoration: line-through #d6336c 2.5px;
+}
+
+.llm-postit-use {
+    color: #6d6a55;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+/* připsáno červenou propiskou, trochu našikmo */
+.llm-postit-stamp {
+    margin-left: auto;
+    color: #d6336c;
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+    transform: rotate(-5deg);
+}
+
+/* širší okno pro závěr s FLAGem, aby se seznam „Co si zapamatovat“ nezalamoval po pár slovech */
+.driver-popover.llm-tour.llm-wide {
+    width: 560px;
+    max-width: calc(100vw - 32px);
+}

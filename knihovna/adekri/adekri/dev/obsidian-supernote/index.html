@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Název pluginu] – Adekri</title>
+  <meta name="description" content="Plugin, který posílá články z mobilu přes Obsidian do Supernote a vrací poznámky zpět.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+  <header class="wrap site-header">
+    <a class="logo" href="../../index.html">Adekri</a>
+    <nav class="site-nav" aria-label="Hlavní navigace">
+      <a href="../../index.html#clanky">Články</a>
+      <a href="../../index.html#dev" aria-current="page">Dev</a>
+      <a href="../../index.html#doucovani">Doučování</a>
+      <a href="../../index.html#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ÚVOD PROJEKTU -->
+    <section class="wrap" style="padding-top: 24px">
+      <p class="crumbs"><a href="../../index.html#dev">Dev</a> &nbsp;/&nbsp; [Název pluginu]</p>
+      <div class="project-top">
+        <div class="project-main">
+          <div class="label" style="display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted)">
+            <span>Plugin · Obsidian + Supernote</span>
+            <span class="status-wip">● Ve vývoji</span>
+          </div>
+          <h1>[Název pluginu]</h1>
+          <p class="text" style="font-size: 19px; line-height: 31px; max-width: 600px">Článek, který najdu v mobilu, pošlu do Obsidianu a odtud do Supernote. Na tabletu si do něj píšu poznámky – a ty se vrátí zpátky k textu v Obsidianu.</p>
+          <dl class="facts">
+            <div><dt class="label">Verze</dt><dd>[v0.0.0-beta]</dd></div>
+            <div><dt class="label">Aktualizace</dt><dd>[datum]</dd></div>
+            <div><dt class="label">Potřebuješ</dt><dd>Obsidian, Supernote</dd></div>
+            <div><dt class="label">Licence</dt><dd>[licence]</dd></div>
+          </dl>
+        </div>
+
+        <aside class="quick-dl" aria-label="Rychlé stažení">
+          <span class="label">Nejnovější verze</span>
+          <span class="version">[v0.0.0-beta]</span>
+          <!-- Soubory dej do složky soubory/ a uprav odkazy -->
+          <a class="btn" href="soubory/[soubor-pro-obsidian].zip" download><span>Plugin pro Obsidian</span><span>↓</span></a>
+          <a class="btn btn--ghost" href="soubory/[soubor-pro-supernote]" download><span>Plugin pro Supernote</span><span>↓</span></a>
+          <a href="#stazeni" style="font: 400 14px/20px var(--sans)">Starší verze a postup instalace</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PREZENTACE: vlastní komponenta projektu (flow-demo.js) -->
+    <section class="wrap" style="padding-top: 96px" aria-labelledby="jak">
+      <div class="sheet" style="padding: 40px 48px 48px 88px">
+        <div class="section-head" style="border: 0; padding: 0 0 32px">
+          <h2 id="jak" style="margin: 0; font: 400 40px/44px var(--serif-display)">Jak to funguje</h2>
+          <p class="margin-note" style="font-size: 20px">↳ klikni na krok</p>
+        </div>
+        <flow-demo>
+          <li data-where="Mobil" data-title="Najdu článek">Článek v prohlížeči nebo čtečce sdílím přes systémovou nabídku Sdílet do Obsidianu.</li>
+          <li data-where="Obsidian" data-title="Uloží se jako poznámka">Plugin z něj udělá čistou poznámku – text, zdroj a datum – a označí ji k odeslání.</li>
+          <li data-where="Supernote" data-title="Čtu a píšu na okraj">Článek se objeví na tabletu jako dokument, do kterého můžu psát a podtrhávat.</li>
+          <li data-where="Obsidian" data-title="Poznámky se vrátí">Moje poznámky z tabletu se připojí zpátky k původní poznámce v Obsidianu.</li>
+        </flow-demo>
+      </div>
+    </section>
+
+    <!-- KE STAŽENÍ -->
+    <section id="stazeni" class="wrap" style="padding-top: 96px" aria-labelledby="dl" data-tabs>
+      <div class="section-head" style="align-items: flex-end; padding-bottom: 0">
+        <h2 id="dl" class="h-section" style="margin-bottom: 16px">Ke stažení</h2>
+        <div class="tabs" role="tablist" aria-label="Pohled na soubory">
+          <button class="tab" role="tab" aria-controls="panel-verze" aria-selected="true">Verze a soubory</button>
+          <button class="tab" role="tab" aria-controls="panel-instalace" aria-selected="false">Instalace</button>
+        </div>
+      </div>
+
+      <div id="panel-verze" role="tabpanel" class="releases">
+        <!-- Nejnovější verze nahoře. Každá verze = jeden řádek. -->
+        <div class="release">
+          <span class="v">[v0.0.0]</span>
+          <time class="date">[datum]</time>
+          <span class="text">[Co je v této verzi nového – jedna věta.]</span>
+          <span class="files">
+            <a class="btn btn--ghost" href="soubory/[soubor]" download>Obsidian ↓</a>
+            <a class="btn btn--ghost" href="soubory/[soubor]" download>Supernote ↓</a>
+          </span>
+        </div>
+        <div class="release">
+          <span class="v">[v0.0.0]</span>
+          <time class="date">[datum]</time>
+          <span class="text">[První veřejná beta.]</span>
+          <span class="files">
+            <a class="btn btn--ghost" href="soubory/[soubor]" download>Obsidian ↓</a>
+            <a class="btn btn--ghost" href="soubory/[soubor]" download>Supernote ↓</a>
+          </span>
+        </div>
+      </div>
+
+      <div id="panel-instalace" role="tabpanel" class="install" hidden>
+        <div>
+          <h3>V Obsidianu</h3>
+          <ol><li>[Krok instalace]</li><li>[Krok instalace]</li><li>[Krok instalace]</li></ol>
+        </div>
+        <div>
+          <h3>Na Supernote</h3>
+          <ol><li>[Krok instalace]</li><li>[Krok instalace]</li><li>[Krok instalace]</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- VÝVOJOVÝ DENÍK -->
+    <section class="wrap" style="padding-top: 96px" aria-labelledby="denik">
+      <div class="section-head" style="padding-bottom: 16px">
+        <h2 id="denik" style="margin: 0; font: 400 40px/44px var(--serif-display)">Vývojový deník</h2>
+        <p class="margin-note" style="font-size: 20px">↳ články k tomuhle projektu</p>
+      </div>
+      <div class="log">
+        <a href="#"><span class="t">[Proč jsem začala propojovat Obsidian se Supernote]</span><span class="d">[datum]</span></a>
+        <a href="#"><span class="t">[Co je nového ve verzi …]</span><span class="d">[datum]</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <div class="top">
+      <span class="big">Adekri</span>
+      <div class="links"><a href="#">[e-mail]</a><a href="#">[odkaz]</a><a href="#">[odkaz]</a></div>
+    </div>
+    <small>© 2026 Adekri</small>
+  </footer>
+
+  <script src="../../assets/js/site.js"></script>
+  <script src="flow-demo.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
      #/              -> kontrola e-mailu
      #/breach/<id>   -> detail úniku (tlačítko View Details)
      #/passwords     -> kontrola hesla
-   E-maily a úniky jsou smyšlené (viz BREACHES). Hesla se ověřují
+   E-mail a úniky jsou smyšlené (viz EMAIL a BREACHES). Hesla se ověřují
    ve skutečné databázi Pwned Passwords: odešle se jen prvních
    5 znaků SHA-1 otisku hesla, heslo samotné stránku neopustí.
    Pro průvodce (tour) stránka vysílá události:
@@ -13,69 +13,68 @@
      hibp:password (detail: { password, count, offline })  výsledek hesla
    ============================================================ */
 
-// Smyšlené úniky, seřazené od nejnovějšího. Loga jsou v adresáři logos/.
-// Únik s hesly (Pixelhrad) je schválně až čtvrtý, aby ho student musel hledat.
-const BREACHES = {
-    'pepa.zdepa@example.com': [
-        {
-            id: 'kinoplex',
-            name: 'Kinoplex',
-            date: '2026-06-03',
-            added: '2026-07-15',
-            accounts: '2 106 884',
-            description: 'In June 2026, the cinema chain Kinoplex discovered that attackers had accessed its online ticketing system. Data of more than 2 million customers was taken, including names, email addresses, phone numbers and the history of purchased tickets.',
-            data: ['Email addresses', 'Names', 'Phone numbers', 'Purchases']
-        },
-        {
-            id: 'pizzaraketa',
-            name: 'Pizza Raketa',
-            date: '2025-03-08',
-            added: '2025-04-19',
-            accounts: '386 102',
-            description: 'In March 2025, the food delivery service Pizza Raketa left a database backup publicly accessible on an unsecured cloud server. The exposed data included customer names, email addresses, phone numbers and delivery addresses.',
-            data: ['Email addresses', 'Names', 'Phone numbers', 'Physical addresses']
-        },
-        {
-            id: 'fotokrabicka',
-            name: 'Fotokrabička',
-            date: '2024-01-21',
-            added: '2024-02-10',
-            accounts: '742 958',
-            description: 'In January 2024, the photo sharing service Fotokrabička was breached and the data of its users was later sold online. The data included names, email addresses, dates of birth and links to profile photos.',
-            data: ['Dates of birth', 'Email addresses', 'Names', 'Profile photos']
-        },
-        {
-            id: 'pixelhrad',
-            name: 'Pixelhrad',
-            date: '2023-09-14',
-            added: '2023-10-02',
-            accounts: '1 214 337',
-            description: 'In September 2023, the Czech online gaming portal Pixelhrad suffered a data breach after attackers exploited a vulnerable plugin on its community forum. The stolen database was later shared on a hacking forum and included usernames, email addresses, IP addresses and passwords stored as unsalted MD5 hashes, most of which have since been cracked.',
-            data: ['Email addresses', 'IP addresses', 'Passwords', 'Usernames']
-        },
-        {
-            id: 'mnauchat',
-            name: 'Mňauchat',
-            date: '2022-11-30',
-            added: '2023-01-12',
-            accounts: '95 417',
-            description: 'In November 2022, the chat app for cat lovers Mňauchat exposed user records through a misconfigured API. The data included usernames, email addresses and approximate geographic locations.',
-            data: ['Email addresses', 'Geographic locations', 'Usernames']
-        },
-        {
-            id: 'sportbazar',
-            name: 'SportBazar',
-            date: '2021-05-17',
-            added: '2021-06-28',
-            accounts: '518 640',
-            description: 'In May 2021, the second-hand sports equipment marketplace SportBazar suffered a breach of its customer database. The data included names, email addresses, phone numbers and physical addresses used for shipping.',
-            data: ['Email addresses', 'Names', 'Phone numbers', 'Physical addresses']
-        }
-    ]
-};
+// Jediný e-mail, který kopie zná, a jeho smyšlené úniky seřazené od nejnovějšího.
+// Loga jsou v adresáři logos/. Únik s hesly (Pixelhrad) je schválně až čtvrtý,
+// aby ho student musel hledat.
+const EMAIL = 'pepa.zdepa@example.com';
+const BREACHES = [
+    {
+        id: 'kinoplex',
+        name: 'Kinoplex',
+        date: 'June 2026',
+        added: '15 Jul 2026',
+        accounts: '2 106 884',
+        description: 'In June 2026, the cinema chain Kinoplex discovered that attackers had accessed its online ticketing system. Data of more than 2 million customers was taken, including names, email addresses, phone numbers and the history of purchased tickets.',
+        data: ['Email addresses', 'Names', 'Phone numbers', 'Purchases']
+    },
+    {
+        id: 'pizzaraketa',
+        name: 'Pizza Raketa',
+        date: 'March 2025',
+        added: '19 Apr 2025',
+        accounts: '386 102',
+        description: 'In March 2025, the food delivery service Pizza Raketa left a database backup publicly accessible on an unsecured cloud server. The exposed data included customer names, email addresses, phone numbers and delivery addresses.',
+        data: ['Email addresses', 'Names', 'Phone numbers', 'Physical addresses']
+    },
+    {
+        id: 'fotokrabicka',
+        name: 'Fotokrabička',
+        date: 'January 2024',
+        added: '10 Feb 2024',
+        accounts: '742 958',
+        description: 'In January 2024, the photo sharing service Fotokrabička was breached and the data of its users was later sold online. The data included names, email addresses, dates of birth and links to profile photos.',
+        data: ['Dates of birth', 'Email addresses', 'Names', 'Profile photos']
+    },
+    {
+        id: 'pixelhrad',
+        name: 'Pixelhrad',
+        date: 'September 2023',
+        added: '2 Oct 2023',
+        accounts: '1 214 337',
+        description: 'In September 2023, the Czech online gaming portal Pixelhrad suffered a data breach after attackers exploited a vulnerable plugin on its community forum. The stolen database was later shared on a hacking forum and included usernames, email addresses, IP addresses and passwords stored as unsalted MD5 hashes, most of which have since been cracked.',
+        data: ['Email addresses', 'IP addresses', 'Passwords', 'Usernames']
+    },
+    {
+        id: 'mnauchat',
+        name: 'Mňauchat',
+        date: 'November 2022',
+        added: '12 Jan 2023',
+        accounts: '95 417',
+        description: 'In November 2022, the chat app for cat lovers Mňauchat exposed user records through a misconfigured API. The data included usernames, email addresses and approximate geographic locations.',
+        data: ['Email addresses', 'Geographic locations', 'Usernames']
+    },
+    {
+        id: 'sportbazar',
+        name: 'SportBazar',
+        date: 'May 2021',
+        added: '28 Jun 2021',
+        accounts: '518 640',
+        description: 'In May 2021, the second-hand sports equipment marketplace SportBazar suffered a breach of its customer database. The data included names, email addresses, phone numbers and physical addresses used for shipping.',
+        data: ['Email addresses', 'Names', 'Phone numbers', 'Physical addresses']
+    }
+];
 
 // Hesla z úkolu mají pevné výsledky, aby úkol fungoval i bez internetu.
-// Zbytek seznamu se použije jen tehdy, když nejde spojení s Pwned Passwords.
 const KNOWN_PASSWORDS = {
     'pepa123': 3518,
     'fotbal': 46207,
@@ -85,7 +84,6 @@ const KNOWN_PASSWORDS = {
 let lastBreachId = null; // poslední otevřený detail úniku
 
 const API_URL = 'https://api.pwnedpasswords.com/range/';
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /* ---------- pomocné funkce ---------- */
 
@@ -96,21 +94,6 @@ function emit(name, detail) {
     document.dispatchEvent(new CustomEvent(name, { detail }));
 }
 
-function esc(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-}
-
-function formatNumber(n) {
-    return n.toLocaleString('cs-CZ');
-}
-
-function monthYear(iso) {
-    const [y, m] = iso.split('-');
-    return { month: MONTHS[Number(m) - 1], year: y };
-}
-
 /* ---------- stránky ---------- */
 
 const TITLES = {
@@ -118,23 +101,14 @@ const TITLES = {
     passwords: 'Have I Been Pwned: Pwned Passwords'
 };
 
-function findBreach(id) {
-    for (const list of Object.values(BREACHES)) {
-        const breach = list.find((b) => b.id === id);
-        if (breach) return breach;
-    }
-    return null;
-}
-
 function renderBreach(breach) {
-    const d = (iso, options) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', Object.assign({ timeZone: 'UTC' }, options));
     $('#bdLogo').src = `logos/${breach.id}.svg`;
     $('#bdTitle').textContent = breach.name + ' Data Breach';
     $('#bdDescription').textContent = breach.description;
-    $('#bdData').innerHTML = breach.data.map((item) => `<li>${esc(item)}</li>`).join('');
+    $('#bdData').innerHTML = breach.data.map((item) => `<li>${item}</li>`).join('');
     $('#bdAccounts').textContent = breach.accounts;
-    $('#bdDate').textContent = d(breach.date, { month: 'long', year: 'numeric' });
-    $('#bdAdded').textContent = d(breach.added, { day: 'numeric', month: 'short', year: 'numeric' });
+    $('#bdDate').textContent = breach.date;
+    $('#bdAdded').textContent = breach.added;
 }
 
 function showPage(page, breach) {
@@ -153,7 +127,7 @@ function showPage(page, breach) {
 
 function route() {
     const match = location.hash.match(/^#\/breach\/([\w-]+)$/);
-    const breach = match && findBreach(match[1]);
+    const breach = match && BREACHES.find((b) => b.id === match[1]);
     if (breach) {
         lastBreachId = breach.id;
         renderBreach(breach);
@@ -166,17 +140,17 @@ function route() {
 /* ---------- e-mail ---------- */
 
 function breachCard(breach, index) {
-    const when = monthYear(breach.date);
-    const items = breach.data.map((d) => `<li>${esc(d)}</li>`).join('');
+    const [month, year] = breach.date.split(' ');
+    const items = breach.data.map((d) => `<li>${d}</li>`).join('');
     return `
         <article class="tl-item ${index % 2 ? 'right' : 'left'}" data-breach="${breach.id}">
-            <div class="tl-date"><span>${when.month}</span><span>${when.year}</span></div>
+            <div class="tl-date"><span>${month.slice(0, 3)}</span><span>${year}</span></div>
             <div class="tl-card">
                 <div class="tl-head">
                     <img class="tl-logo" src="logos/${breach.id}.svg" alt="">
-                    <h3>${esc(breach.name)}</h3>
+                    <h3>${breach.name}</h3>
                 </div>
-                <p>${esc(breach.description)}</p>
+                <p>${breach.description}</p>
                 <h4>Compromised data:</h4>
                 <ul class="tl-data">${items}</ul>
                 <a class="btn-outline" href="#/breach/${breach.id}">View Details</a>
@@ -187,20 +161,14 @@ function breachCard(breach, index) {
 function checkEmail(raw) {
     const email = raw.trim().toLowerCase();
     if (!email) return;
-    const breaches = BREACHES[email] || [];
+    const found = email === EMAIL;
     lastBreachId = null;
 
-    $('#results').hidden = !breaches.length;
-    $('#noPwnage').hidden = breaches.length > 0;
-    if (breaches.length) {
-        $('#breachCount').textContent = breaches.length;
-        $('#timeline').innerHTML = breaches.map(breachCard).join('');
-        $('#results').scrollIntoView({ behavior: 'smooth' });
-    } else {
-        $('#noPwnageEmail').textContent = email;
-        $('#noPwnage').scrollIntoView({ behavior: 'smooth' });
-    }
-    emit('hibp:email', { email, breaches });
+    $('#results').hidden = !found;
+    $('#noPwnage').hidden = found;
+    $('#noPwnageEmail').textContent = email;
+    $(found ? '#results' : '#noPwnage').scrollIntoView({ behavior: 'smooth' });
+    emit('hibp:email', { email, breaches: found ? BREACHES : [] });
 }
 
 /* ---------- hesla ---------- */
@@ -212,7 +180,7 @@ async function sha1(text) {
 
 // Vrací { count, offline }. Na server jde jen prvních 5 znaků otisku (k-anonymita).
 async function pwnedCount(password) {
-    if (Object.prototype.hasOwnProperty.call(KNOWN_PASSWORDS, password)) {
+    if (Object.hasOwn(KNOWN_PASSWORDS, password)) {
         return { count: KNOWN_PASSWORDS[password], offline: false };
     }
     try {
@@ -241,7 +209,7 @@ async function checkPassword(password) {
             <div class="result-card">
                 <svg class="result-icon"><use href="#i-shield" /></svg>
                 <h2>Oh no - pwned!</h2>
-                <p>This password has been seen <b>${formatNumber(count)}</b> times before in data breaches!</p>
+                <p>This password has been seen <b>${count.toLocaleString('cs-CZ')}</b> times before in data breaches!</p>
                 <p>This password has previously appeared in a data breach and should never be used. If you've ever used it anywhere before, change it immediately!</p>
             </div>`;
     } else {
@@ -275,6 +243,10 @@ $('#revealBtn').addEventListener('click', (e) => {
     input.classList.toggle('masked', !show);
     e.currentTarget.setAttribute('aria-pressed', String(show));
 });
+
+// časová osa je pořád stejná, stačí ji vykreslit jednou
+$('#breachCount').textContent = BREACHES.length;
+$('#timeline').innerHTML = BREACHES.map(breachCard).join('');
 
 window.addEventListener('hashchange', route);
 route();

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adekri</title>
+  <meta name="description" content="Učím matematiku, píšu povídky a vyvíjím pluginy a webové aplikace.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="wrap site-header">
+    <a class="logo" href="index.html">Adekri</a>
+    <nav class="site-nav" aria-label="Hlavní navigace">
+      <a href="#clanky">Články</a>
+      <a href="#dev">Dev</a>
+      <a href="#doucovani">Doučování</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ÚVOD -->
+    <section class="wrap" aria-label="Úvod" style="padding-top: 8px">
+      <div class="sheet">
+        <div class="hero-inner">
+          <div class="hero-meta label">
+            <span>Zápisník · Nº 01</span>
+            <span>Podzim 2026</span>
+          </div>
+
+          <div class="hero-center">
+            <!-- Slova uprav v data-words, oddělená čárkou -->
+            <p class="jsem" aria-live="polite">
+              <span class="jsem-lead">Jsem</span>
+              <span class="jsem-word" data-words="snílek, pisatel, kreativec, učitel, vypravěč, programátor">snílek</span>
+            </p>
+            <p class="margin-note">↳ a na tomhle místě o tom píšu</p>
+          </div>
+
+          <div class="three">
+            <a href="#clanky">
+              <span class="num">01</span>
+              <span class="title">Učím matematiku</span>
+              <span class="desc">Zlomky, rovnice, přijímačky – po krocích a bez spěchu.</span>
+            </a>
+            <a href="#clanky">
+              <span class="num">02</span>
+              <span class="title">Píšu povídky</span>
+              <span class="desc">Krátká próza, fragmenty a rozepsané věci.</span>
+            </a>
+            <a href="#dev">
+              <span class="num">03</span>
+              <span class="title">Vyvíjím</span>
+              <span class="desc">Pluginy, propojení nástrojů a webové aplikace.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ČLÁNKY -->
+    <section id="clanky" class="wrap section">
+      <div class="section-head">
+        <h2 class="h-section">Poslední stránky</h2>
+        <a href="#clanky" style="font: 500 14px/20px var(--sans)">Všechny články</a>
+      </div>
+      <div class="posts">
+        <article class="post">
+          <span class="num">01</span>
+          <div class="meta"><span class="label">Matematika</span><time datetime="2026-10-24">24. 10. 2026</time></div>
+          <div class="body">
+            <h3><a href="clanky/zlomky-jako-kroky-po-schodech.html">Zlomky jako kroky po schodech</a></h3>
+            <p class="text">Jak vysvětluju sčítání zlomků dětem, kterým čísla zatím nic neříkají.</p>
+          </div>
+        </article>
+        <article class="post">
+          <span class="num">02</span>
+          <div class="meta"><span class="label">Psaní</span><time datetime="2026-10-12">12. 10. 2026</time></div>
+          <div class="body">
+            <h3><a href="#">Nedopsaný dopis</a></h3>
+            <p class="text">Krátká povídka o podzimu, jednom stole a větě, která nechtěla skončit.</p>
+          </div>
+        </article>
+        <article class="post">
+          <span class="num">03</span>
+          <div class="meta"><span class="label">Dev</span><time datetime="2026-10-03">3. 10. 2026</time></div>
+          <div class="body">
+            <h3><a href="#">Počítání s lodičkami: jak vznikla</a></h3>
+            <p class="text">Malá webová aplikace na sčítání do dvaceti – od nápadu po první verzi.</p>
+          </div>
+        </article>
+        <article class="post">
+          <span class="num">04</span>
+          <div class="meta"><span class="label">Matematika</span><time datetime="2026-09-20">20. 9. 2026</time></div>
+          <div class="body">
+            <h3><a href="#">Rovnice bez strachu</a></h3>
+            <p class="text">Tři otázky, které si klást, když se rovnice tváří nepřátelsky.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEV -->
+    <section id="dev" class="wrap section">
+      <div class="section-head" style="margin-bottom: 40px">
+        <h2 class="h-section">Dev</h2>
+        <p class="margin-note">↳ každý projekt má vlastní stránku a soubory ke stažení</p>
+      </div>
+      <div class="notes">
+        <article class="note note--blue" style="--tilt: -0.8deg">
+          <div class="note-head label"><span>Plugin</span><span class="status-wip">● Ve vývoji</span></div>
+          <h3>[Název pluginu]</h3>
+          <p class="text">Pošlu článek z mobilu do Obsidianu a odtud rovnou do Supernote. Poznámky z tabletu se vrátí zpátky k textu.</p>
+          <ul class="tags"><li>Obsidian</li><li>Supernote</li><li>Android / iOS</li></ul>
+          <div class="note-foot">
+            <a class="btn" href="dev/obsidian-supernote/index.html">Stránka projektu →</a>
+            <span>Beta ke stažení</span>
+          </div>
+        </article>
+
+        <article class="note note--yellow" style="--tilt: 0.7deg">
+          <div class="note-head label"><span>Webová aplikace</span><span class="status-done">● Vydáno</span></div>
+          <h3>Počítání s lodičkami</h3>
+          <p class="text">Sčítání do dvaceti pro první třídu. Běží v prohlížeči, nic se neinstaluje.</p>
+          <ul class="tags"><li>Pro děti</li><li>Prohlížeč</li></ul>
+          <div class="note-foot">
+            <a class="btn" href="#">Stránka projektu →</a>
+            <a href="#">Spustit online ↗</a>
+          </div>
+        </article>
+
+        <article class="note note--pink" style="--tilt: -0.4deg">
+          <div class="note-head label"><span>[Typ projektu]</span><span>● [Stav]</span></div>
+          <h3>[Název projektu]</h3>
+          <p class="text">[Jednou až dvěma větami, co projekt dělá a pro koho je.]</p>
+          <ul class="tags"><li>[technologie]</li></ul>
+          <div class="note-foot">
+            <a class="btn" href="#">Stránka projektu →</a>
+            <span>[v0.0.0]</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DOUČOVÁNÍ -->
+    <section id="doucovani" class="wrap section">
+      <div class="tutoring">
+        <div>
+          <span class="label" style="color: var(--blue)">Doučování</span>
+          <h2>Matematika, <em>krok po kroku.</em></h2>
+        </div>
+        <div>
+          <p class="text" style="font-size: 17px; line-height: 28px; color: #2f3446">Pomáhám se zlomky, rovnicemi i přípravou na přijímačky.</p>
+          <p style="margin: 0; font: 400 14px/22px var(--sans); color: #3d4560">[Pro koho · kde · jak často · cena]</p>
+          <div><a class="btn btn--blue" href="#kontakt">Domluvit hodinu</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt" class="wrap site-footer">
+    <div class="top">
+      <span class="big">Adekri</span>
+      <div class="links"><a href="#">[e-mail]</a><a href="#">[odkaz]</a><a href="#">[odkaz]</a></div>
+    </div>
+    <small>© 2026 Adekri</small>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
