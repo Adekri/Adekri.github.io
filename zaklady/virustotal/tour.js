@@ -11,7 +11,7 @@
     const FLAG = 'FLAG(NestahujCoNeznas)';
     const TOTAL_STEPS = 13; // kroky na obou stránkách dohromady
     const PHOTOSHOP_URL = '../photoshop/index.html';
-    const VENDOR_ROWS_SHOWN = 12; // kolik řádků seznamu antivirů průvodce zvýrazní
+    const VENDOR_ROWS_SHOWN = 12; // kolik řádků seznamu anti-malware nástrojů průvodce zvýrazní
 
     const NO_PROGRESS = ' '; // driver.js neumí počítadlo u jednoho kroku vypnout, tak ho nahradíme mezerou
 
@@ -80,7 +80,7 @@
         const urlTabActive = document.querySelector('.home-tab.active').dataset.tab === 'url';
         start('home', [
             step(5, undefined, 'Tohle je VirusTotal',
-                'Zdarma prověří soubor nebo odkaz u desítek antivirů najednou.',LOOK),
+                'Zdarma prověří soubor nebo odkaz u desítek anti-malware nástrojů najednou.',LOOK),
             step(6, '[data-tour="tab-url"]', 'Prověříme odkaz',
                 'Nechceme nahrávat soubor, ale prověřit <b>odkaz</b>. Klikněte na záložku <b>URL</b>.',
                 { showButtons: [], side: 'bottom' }),
@@ -121,7 +121,7 @@
 
     /* ---------- výsledek ---------- */
 
-    // Seznam antivirů je delší než obrazovka, proto zvýrazníme jen jeho začátek.
+    // Seznam anti-malware nástrojů je delší než obrazovka, proto zvýrazníme jen jeho začátek.
     function vendorSpot() {
         const box = document.querySelector('[data-tour="vendors"]');
         let spot = box.querySelector('.zk-spot');
@@ -172,9 +172,9 @@
                 'Takhle vypadá zpráva o prověřeném odkazu.',
                 LOOK),
             step(9, '[data-tour="score"]', 'Výsledek kontroly',
-                '<b>42 z 94</b> antivirů označilo odkaz za nebezpečný.'
+                '<b>42 z 94</b> anti-malware nástrojů označilo odkaz za nebezpečný.'
                 + '<br><br>U bezpečné stránky by tu svítila zelená nula.'),
-            step(10, vendorSpot, 'Seznam antivirů, které detekovaly hrozbu',
+            step(10, vendorSpot, 'Seznam anti-malware nástrojů, které detekovaly hrozbu',
                 'Červené <b>Malware</b> nebo <b>Malicious</b> znamená škodlivý soubor.',
                 { side: 'top' }),
             step(11, '[data-tour="rtab-community"]', 'Co na to ostatní?',

@@ -23,15 +23,15 @@
     'use strict';
 
     /** Jak dlouho shrnovač „čte stránku“ před odpovědí (ms) */
-    const THINKING_DELAY = 1400;
-    const STORAGE_KEY = 'proud-shrnovac-open';
+    const PRODLEVA_CTENI = 1400;
+    const KLIC_OTEVRENO = 'proud-shrnovac-open';
     /** Adresa webu v kartě stránky (simulace – skutečná adresa je localhost / GitHub Pages) */
-    const SITE_HOST = 'proud.cz';
+    const DOMENA_WEBU = 'proud.cz';
 
-    const LENGTHS = { kratke: 'krátce', podrobne: 'podrobně' };
-    const QUICK = ['Hlavní body', 'Vysvětli jednoduše', 'Navrhni otázky'];
+    const DELKY = { kratke: 'krátce', podrobne: 'podrobně' };
+    const RYCHLE_DOTAZY = ['Hlavní body', 'Vysvětli jednoduše', 'Navrhni otázky'];
 
-    const ICONS = {
+    const IKONY = {
         summary: '<path d="M5 6h14M5 11h14M5 16h8"/>',
         bookmark: '<path d="M7 4h10v16l-5-4-5 4z"/>',
         history: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
@@ -44,7 +44,7 @@
     };
 
     function icon(name, size = 18) {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKONY[name]}</svg>`;
     }
 
     function escapeHtml(str) {
@@ -56,11 +56,11 @@
     }
 
     function storageGet() {
-        try { return sessionStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+        try { return sessionStorage.getItem(KLIC_OTEVRENO); } catch (e) { return null; }
     }
 
     function storageSet(value) {
-        try { sessionStorage.setItem(STORAGE_KEY, value); } catch (e) { /* nevadí */ }
+        try { sessionStorage.setItem(KLIC_OTEVRENO, value); } catch (e) { /* nevadí */ }
     }
 
     /* ================================================================
@@ -93,7 +93,7 @@
                     </div>
                     <button type="button" class="shr-primary" id="shrSummarizeBtn">Shrnout tuto stránku</button>
                     <div class="shr-quick">
-                        ${QUICK.map((q) => `<button type="button" data-quick="${q}">${q}${icon('arrow', 14)}</button>`).join('')}
+                        ${RYCHLE_DOTAZY.map((q) => `<button type="button" data-quick="${q}">${q}${icon('arrow', 14)}</button>`).join('')}
                     </div>
                 </div>
                 <div class="shr-messages" id="shrMessages" aria-live="polite"></div>
@@ -105,7 +105,7 @@
                         <span class="shr-favicon"></span>
                         <div class="shr-context-text">
                             <span class="shr-context-title" id="shrContextTitle"></span>
-                            <span class="shr-context-host">${SITE_HOST}</span>
+                            <span class="shr-context-host">${DOMENA_WEBU}</span>
                         </div>
                         <button type="button" class="shr-icon-btn small" id="shrContextRemove" aria-label="Odebrat stránku z kontextu">${icon('close', 14)}</button>
                     </div>
@@ -215,12 +215,12 @@
     }
 
     function followUps(current) {
-        return QUICK.filter((q) => q !== current)
+        return RYCHLE_DOTAZY.filter((q) => q !== current)
             .map((q) => `<button type="button" data-quick="${q}">${q}</button>`).join('');
     }
 
     /** Malý spojnicový graf pro odkazy .shr-chart (jako by se načetl obrázek) */
-    const CHART_SVG = '<svg viewBox="0 0 120 48" preserveAspectRatio="none" aria-hidden="true">'
+    const GRAF_SVG = '<svg viewBox="0 0 120 48" preserveAspectRatio="none" aria-hidden="true">'
         + '<path d="M0 40 H120 M0 26 H120 M0 12 H120" stroke="currentColor" stroke-opacity=".15" stroke-width="1"/>'
         + '<polyline points="0,34 15,30 30,18 45,12 60,10 75,14 90,16 105,15 120,17" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
@@ -256,7 +256,7 @@
         addMessage('shr-msg user', escapeHtml(question));
 
         const bot = addMessage('shr-msg bot', `<div class="shr-thinking">${hasContext ? 'Čtu stránku' : 'Přemýšlím'}<span></span><span></span><span></span></div>`);
-        await Promise.all([window.Proud.ready, new Promise((r) => setTimeout(r, THINKING_DELAY))]);
+        await Promise.all([window.Proud.ready, new Promise((r) => setTimeout(r, PRODLEVA_CTENI))]);
 
         let answer;
         if (!hasContext) {
@@ -272,7 +272,7 @@
                 <button type="button" data-action="copy">Kopírovat</button>
                 <button type="button" data-action="new">Znovu</button>
             </div>`;
-        bot.querySelectorAll('.shr-chart-img').forEach((el) => { el.innerHTML = CHART_SVG; });
+        bot.querySelectorAll('.shr-chart-img').forEach((el) => { el.innerHTML = GRAF_SVG; });
         setLinkTargets(bot);
         addMessage('shr-followups', followUps(question));
         busy = false;
@@ -284,7 +284,7 @@
     }
 
     function summarize() {
-        ask(`Shrnout tuto stránku · ${LENGTHS[length]}`, (s) => s[length], 'summary');
+        ask(`Shrnout tuto stránku · ${DELKY[length]}`, (s) => s[length], 'summary');
     }
 
     function askQuick(label) {
@@ -309,7 +309,10 @@
        Ovládání
        ================================================================ */
 
-    toggleBtn.addEventListener('click', () => (panel.hidden ? open() : close()));
+    toggleBtn.addEventListener('click', () => {
+        if (panel.hidden) open();
+        else close();
+    });
     $('shrCloseBtn').addEventListener('click', close);
     $('shrSummarizeBtn').addEventListener('click', summarize);
     $('shrContextRemove').addEventListener('click', () => setContext(false));

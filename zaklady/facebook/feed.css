@@ -521,23 +521,23 @@ img {
 }
 
 /* reklama */
-.ad-link {
+.offer-link {
     display: block;
     color: inherit;
     text-decoration: none;
 }
 
-.ad-image {
+.offer-image {
     position: relative;
 }
 
-.ad-image img {
+.offer-image img {
     width: 100%;
     height: 330px;
     object-fit: cover;
 }
 
-.ad-overlay {
+.offer-overlay {
     position: absolute;
     top: 18px;
     left: 18px;
@@ -552,11 +552,11 @@ img {
     box-shadow: 0 3px 10px rgba(0, 0, 0, .3);
 }
 
-.ad-overlay small {
+.offer-overlay small {
     font-size: 18px;
 }
 
-.ad-bar {
+.offer-bar {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -564,17 +564,17 @@ img {
     background: #f0f2f5;
 }
 
-.ad-bar small {
+.offer-bar small {
     display: block;
     color: #65676b;
     font-size: 13px;
 }
 
-.ad-bar b {
+.offer-bar b {
     font-size: 16px;
 }
 
-.ad-btn {
+.offer-btn {
     flex: none;
     margin-left: auto;
     padding: 8px 12px;
@@ -583,7 +583,7 @@ img {
     font-weight: 600;
 }
 
-.ad-link:hover .ad-btn {
+.offer-link:hover .offer-btn {
     background: #d8dadf;
 }
 
@@ -631,20 +631,20 @@ img {
         display: none;
     }
 
-    .ad-image img {
+    .offer-image img {
         height: 260px;
     }
 }
 
 /* reklama e-shopu: mřížka čtyř fotek produktů */
-.ad-grid {
+.offer-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2px;
     background: #ffffff;
 }
 
-.ad-grid img {
+.offer-grid img {
     height: 240px;
     object-position: top;
 }

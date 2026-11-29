@@ -382,12 +382,14 @@
             {
                 url: "https://goog1e.cz",
                 category: "typo",
+                accepted: ["domain", "typo"],
                 highlight: "1",
                 tip: "Místo malého písmene „l“ je v adrese číslice „1“. V adresním řádku se to snadno přehlédne."
             },
             {
                 url: "https://storage.googleapis.com/roblox/robux-generator.exe",
                 category: "malware",
+                accepted: ["domain", "malware"],
                 highlight: ".exe",
                 tip: "Zneužití důvěryhodné služby. Soubor leží na úložišti Googlu, a adresa proto vypadá důvěryhodně. „Generátor Robuxů“ ale neexistuje a koncovka „.exe“ znamená program, který se po otevření spustí."
             },
@@ -415,7 +417,7 @@
                 tip: "Trik se zavináčem. Vše před zavináčem prohlížeč nebere jako adresu webu. Stránka ve skutečnosti patří „mobile-device-login.com“."
             },
             {
-                url: "https://www.kb.cz.overeni-uctu.com",
+                url: "https://www.kb.cz.overeni-uctu.online",
                 category: "domain",
                 highlight: "overeni-uctu.com",
                 tip: "Adresa začíná „www.kb.cz“, ale to nic neznamená. Web patří tomu, co stojí na konci, těsně před prvním lomítkem: „overeni-uctu.com“. U adresy banky je to obzvlášť důležité."

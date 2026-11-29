@@ -81,21 +81,21 @@
                 <div class="fb-actions"><span><span class="material-symbols-rounded">thumb_up</span>To se mi líbí</span><span><span class="material-symbols-rounded">chat_bubble</span>Okomentovat</span><span><span class="material-symbols-rounded">share</span>Sdílet</span></div>
             </article>
 <!--samotná reklama podstatná pro úkol Titaskin-->
-            <article class="fb-card fb-post" id="adPost">
+            <article class="fb-card fb-post" id="offerPost">
                 <header class="fb-post-head">
                     <span class="fb-page-avatar ts-avatar">T</span>
-                    <div><b>TITASKIN Brno</b><small class="ad-label">Sponzorováno · <span class="material-symbols-rounded">public</span></small></div>
+                    <div><b>TITASKIN Brno</b><small class="offer-label">Sponzorováno · <span class="material-symbols-rounded">public</span></small></div>
                     <span class="material-symbols-rounded fb-more">more_horiz</span>
                 </header>
                 <p class="fb-text">🔥 BLACK FRIDAY v TITASKIN Brno! Slevy až <b>45 %</b> na celou kolekci a <b>doprava zdarma</b>. Aktuální evropské módní trendy jen do půlnoci! 👗👕👟</p>
-                <a class="ad-link" href="../titaskin.com/index.html?ukol=podvod">
-                    <div class="ad-image ad-grid">
+                <a class="offer-link" href="../titaskin.com/index.html?ukol=podvod">
+                    <div class="offer-image offer-grid">
                         <img src="../titaskin.com/images/lania.jpg" alt=""><img src="../titaskin.com/images/braddie.jpg" alt=""><img src="../titaskin.com/images/florentka.jpg" alt=""><img src="../titaskin.com/images/gera.jpg" alt="">
-                        <span class="ad-overlay">−45 %<br><small>jen dnes</small></span>
+                        <span class="offer-overlay">−45 %<br><small>jen dnes</small></span>
                     </div>
-                    <div class="ad-bar">
+                    <div class="offer-bar">
                         <div><small>TITASKIN.COM</small><b>Aktuální evropské módní trendy</b></div>
-                        <span class="ad-btn">Nakupovat</span>
+                        <span class="offer-btn">Nakupovat</span>
                     </div>
                 </a>
                 <div class="fb-stats"><span><i class="fb-r like">👍</i><i class="fb-r love">❤️</i><i class="fb-r wow">😮</i> 1,8 tis.</span><span>204 komentářů · 61 sdílení</span></div>
@@ -153,7 +153,7 @@
     <script>
         // s vypnutým průvodcem (?tour=0) zůstane vypnutý i na webu, kam reklama vede
         if (new URLSearchParams(location.search).get('tour') === '0') {
-            document.querySelectorAll('.ad-link').forEach((a) => { a.href += '&tour=0'; });
+            document.querySelectorAll('.offer-link').forEach((a) => { a.href += '&tour=0'; });
         }
         // ostatní odkazy nikam nevedou
         document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));

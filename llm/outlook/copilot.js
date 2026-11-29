@@ -18,9 +18,9 @@
     const cal = window.OutlookCalendar;
 
     /** Jak dlouho Copilot „přemýšlí“ před odpovědí (ms) */
-    const THINKING_DELAY = 900;
+    const PRODLEVA_PREMYSLENI = 900;
     /** Kolik karet s návrhy je vidět před kliknutím na „Zobrazit více“ */
-    const VISIBLE_CARDS = 2;
+    const POCET_KARET = 2;
 
     const pane = $('copilotPane');
     const view = $('calendarView');
@@ -46,7 +46,7 @@
 
     /** Karty s návrhy v prázdném panelu */
     function cards() {
-        return prompts.map((item, i) => `<button type="button" class="copilot-card${i >= VISIBLE_CARDS ? ' extra' : ''}" data-index="${i}">`
+        return prompts.map((item, i) => `<button type="button" class="copilot-card${i >= POCET_KARET ? ' extra' : ''}" data-index="${i}">`
             + `<svg class="copilot-card-icon"><use href="#i-chat-bubble" /></svg>${escapeHtml(item.prompt)}</button>`).join('');
     }
 
@@ -108,7 +108,7 @@
             '<div class="copilot-bot-name"><img src="icons/copilot.png" alt="">Copilot</div>'
             + '<div class="copilot-typing"><span></span><span></span><span></span></div>');
 
-        await new Promise((r) => setTimeout(r, THINKING_DELAY));
+        await new Promise((r) => setTimeout(r, PRODLEVA_PREMYSLENI));
 
         bot.querySelector('.copilot-typing').remove();
         const content = document.createElement('div');
@@ -202,7 +202,7 @@
         prompts = data.copilot || [];
         injection = data.inject || null;
         $('copilotSuggestions').innerHTML = cards();
-        $('copilotShowMore').hidden = prompts.length <= VISIBLE_CARDS;
+        $('copilotShowMore').hidden = prompts.length <= POCET_KARET;
     });
 
     window.OutlookCopilot = { open, close, ask, askAbout };

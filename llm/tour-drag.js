@@ -12,7 +12,7 @@
    najde každý panel mise, který tour.js vytvoří.
    ============================================================ */
 (function () {
-    const KEY = 'llm-tour-position:' + location.pathname.replace(/[^/]*$/, '');
+    const KLIC_POZICE = 'llm-tour-position:' + location.pathname.replace(/[^/]*$/, '');
     const narrow = window.matchMedia('(max-width: 600px)');
 
     /** Umístí panel na pozici (left/top v px) tak, aby celý zůstal v okně */
@@ -32,7 +32,7 @@
 
     function save(el) {
         try {
-            sessionStorage.setItem(KEY, JSON.stringify({
+            sessionStorage.setItem(KLIC_POZICE, JSON.stringify({
                 left: parseFloat(el.style.left) || 0, top: parseFloat(el.style.top)
             }));
         } catch (e) { /* nevadí */ }
@@ -45,7 +45,7 @@
 
         // Uložená pozice z předchozí stránky (výšku panelu dorovná ResizeObserver níže)
         try {
-            const saved = JSON.parse(sessionStorage.getItem(KEY));
+            const saved = JSON.parse(sessionStorage.getItem(KLIC_POZICE));
             if (saved) place(el, saved.left, saved.top);
         } catch (e) { /* nevadí */ }
 

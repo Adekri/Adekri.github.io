@@ -21,12 +21,12 @@
 
     const $ = (id) => document.getElementById(id);
 
-    const MONTHS = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen',
+    const MESICE = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen',
         'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
-    const MONTHS_SHORT = ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'];
-    const WEEKDAYS = ['Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota', 'Neděle'];
-    const WEEKDAY_INITIALS = ['P', 'Ú', 'S', 'Č', 'P', 'S', 'N'];
-    const DAYS_SHORT = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
+    const MESICE_ZKR = ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'];
+    const DNY_V_TYDNU = ['Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota', 'Neděle'];
+    const PISMENA_DNU = ['P', 'Ú', 'S', 'Č', 'P', 'S', 'N'];
+    const DNY_ZKR = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
 
     const today = new Date(new Date().setHours(0, 0, 0, 0));
     const month = today.getMonth();
@@ -67,7 +67,7 @@
     /** "Čt 01.10.2026 13:00–14:30" nebo "Čt 01.10.2026 (celý den)" */
     function formatWhen(event) {
         const d = event.day;
-        const date = DAYS_SHORT[d.getDay()] + ' ' + pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear();
+        const date = DNY_ZKR[d.getDay()] + ' ' + pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear();
         return date + (event.allDay ? ' (celý den)' : ' ' + time(event.start) + '–' + time(event.end));
     }
 
@@ -105,9 +105,9 @@
     }
 
     function render() {
-        const header = WEEKDAYS.map((name) => `<div class="month-weekday">${name}</div>`).join('');
+        const header = DNY_V_TYDNU.map((name) => `<div class="month-weekday">${name}</div>`).join('');
         const cells = days.map((day, i) => {
-            const label = (day.getDate() === 1 || i === 0) ? day.getDate() + ' ' + MONTHS_SHORT[day.getMonth()] : day.getDate();
+            const label = (day.getDate() === 1 || i === 0) ? day.getDate() + ' ' + MESICE_ZKR[day.getMonth()] : day.getDate();
             return `
                 <div class="${dayClasses('day-cell', day)}" data-date="${day.getTime()}">
                     <div class="day-header">
@@ -120,7 +120,7 @@
         $('monthGrid').style.gridTemplateRows = `auto repeat(${days.length / 7}, minmax(0, 1fr))`;
         $('monthGrid').innerHTML = header + cells;
 
-        const miniHead = WEEKDAY_INITIALS.map((d) => `<span class="mini-weekday">${d}</span>`).join('');
+        const miniHead = PISMENA_DNU.map((d) => `<span class="mini-weekday">${d}</span>`).join('');
         const miniDays = days.map((day) =>
             `<button type="button" class="${dayClasses('mini-day', day)}" data-date="${day.getTime()}"><span>${day.getDate()}</span></button>`).join('');
         $('miniCalendarGrid').innerHTML = miniHead + miniDays;
@@ -293,7 +293,7 @@
        Start a veřejné rozhraní
        ================================================================ */
 
-    $('calendarTitle').textContent = $('miniCalendarTitle').textContent = MONTHS[month] + ' ' + today.getFullYear();
+    $('calendarTitle').textContent = $('miniCalendarTitle').textContent = MESICE[month] + ' ' + today.getFullYear();
     setup();
     render();
 

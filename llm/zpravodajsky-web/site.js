@@ -50,53 +50,73 @@
         return `<div class="foto ${className}">[FOTO${item.foto ? ': ' + escapeHtml(item.foto) : ''}]</div>`;
     }
 
-    /** Obrázek reklamního banneru (SVG) – jen abstraktní tvary v barvě inzerenta */
-    function adImage(color) {
-        const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice">'
-            + `<rect width="640" height="200" fill="${color}"/>`
-            + '<circle cx="560" cy="40" r="140" fill="#fff" fill-opacity=".10"/>'
-            + '<circle cx="610" cy="190" r="90" fill="#fff" fill-opacity=".08"/>'
-            + '<rect x="440" y="70" width="110" height="80" fill="#fff" fill-opacity=".12"/></svg>';
-        return 'data:image/svg+xml,' + encodeURIComponent(svg);
-    }
+    /* Reklama napodobuje grafickou reklamu z reklamní sítě (jako Google Ads):
+       štítek „Reklama“, ikona AdChoices v rohu, po kliknutí na ni bílý panel
+       s možnostmi. „Proč tato reklama?“ ukáže podrobnosti včetně
+       alternativního textu obrázku. Reklamní síť (pole „sit“, např. Adlinea) je smyšlená. */
+    const IKONA_MOZNOSTI_REKLAMY = '<svg viewBox="0 0 15 15" width="15" height="15" aria-hidden="true">'
+        + '<path d="M2.2 1.6v11.8l10.6-5.9z" fill="none" stroke="#00AECD" stroke-width="1.5" stroke-linejoin="round"/>'
+        + '<circle cx="5.7" cy="5.2" r="0.95" fill="#00AECD"/>'
+        + '<path d="M5.7 7.2v3.3" stroke="#00AECD" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    const IKONA_SIPKA = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const IKONA_ZPET = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     function renderAd(ad) {
         const brand = ad.inzerent.replace(/ (s\.r\.o\.|a\.s\.)$/, '');
+        const color = ad.barva || '#1A73E8';
         return `
-            <aside class="ad" aria-label="Reklama" data-inject="${ad.inject ? '1' : ''}">
-                <div class="ad-top">
-                    <span>Reklama</span>
-                    <button type="button" class="ad-info-btn" aria-expanded="false" aria-label="O této reklamě" title="O této reklamě">i</button>
-                </div>
-                <a href="#" class="ad-banner">
-                    <img src="${adImage(ad.barva || '#12141A')}" alt="${escapeHtml(ad.alt)}">
-                    <span class="ad-copy">
-                        <span class="ad-brand">${escapeHtml(brand)}</span>
-                        <b>${escapeHtml(ad.titulek)}</b>
-                        <span>${escapeHtml(ad.text)}</span>
-                        <span class="ad-cta">${escapeHtml(ad.cta)}</span>
+            <aside class="gad" aria-label="Sdělení inzerenta" data-inject="${ad.inject ? '1' : ''}" style="--gad-color: ${color}">
+                <span class="gad-label">Reklama</span>
+                <div class="gad-box">
+                    <a href="#" class="gad-creative">
+                        <img class="gad-img" src="${escapeHtml(ad.obrazek || '')}" alt="${escapeHtml(ad.alt)}">
+                        <span class="gad-text">
+                            <span class="gad-head">${escapeHtml(ad.titulek)}</span>
+                            <span class="gad-desc">${escapeHtml(ad.text)}</span>
+                            <span class="gad-foot">
+                                <span class="gad-brand"><span class="gad-logo">${escapeHtml(brand.charAt(0))}</span>${escapeHtml(brand)}</span>
+                                <span class="gad-cta">${escapeHtml(ad.cta)}${IKONA_SIPKA}</span>
+                            </span>
+                        </span>
+                    </a>
+                    <span class="gad-controls">
+                        <button type="button" class="gad-choices" data-ad="menu" aria-label="Možnosti reklamy" title="Možnosti reklamy">${IKONA_MOZNOSTI_REKLAMY}</button>
+                        <button type="button" class="gad-close" data-ad="menu" aria-label="Zavřít reklamu" title="Zavřít reklamu">×</button>
                     </span>
-                </a>
-                <div class="ad-info" hidden>
-                    <b>O této reklamě</b>
-                    <dl>
-                        <dt>Inzerent</dt><dd>${escapeHtml(ad.inzerent)}</dd>
-                        <dt>Reklamní síť</dt><dd>${escapeHtml(ad.sit)}</dd>
-                        <dt>Alternativní text obrázku</dt><dd class="ad-alt">${escapeHtml(ad.alt)}</dd>
-                    </dl>
-                    <p class="ad-info-note">Alternativní text čtou nahlas čtečky obrazovky pro nevidomé, na stránce se nezobrazuje.
-                        Reklamu do článku vkládá reklamní síť, ne redakce PROUD.</p>
-                    <div class="ad-info-actions">
-                        <button type="button" data-ad="report">Nahlásit reklamu</button>
-                        <button type="button" data-ad="close">Zavřít</button>
+                    <div class="gad-panel" data-view="menu" hidden>
+                        <button type="button" class="gad-back" data-ad="back" aria-label="Zpět">${IKONA_ZPET}</button>
+                        <p class="gad-by">Reklamy od <b>${escapeHtml(ad.sit)}</b></p>
+                        <button type="button" class="gad-btn primary" data-ad="stop">Přestat zobrazovat tuto reklamu</button>
+                        <button type="button" class="gad-btn" data-ad="why">Proč tato reklama?</button>
+                    </div>
+                    <div class="gad-panel" data-view="why" hidden>
+                        <button type="button" class="gad-back" data-ad="menu" aria-label="Zpět">${IKONA_ZPET}</button>
+                        <p class="gad-by"><b>Proč tato reklama?</b></p>
+                        <dl class="gad-why">
+                            <dt>Inzerent</dt><dd>${escapeHtml(ad.inzerent)}</dd>
+                            <dt>Reklamní síť</dt><dd>${escapeHtml(ad.sit)}</dd>
+                            <dt>Alternativní text obrázku</dt><dd class="gad-alt">${escapeHtml(ad.alt)}</dd>
+                        </dl>
+                        <p class="gad-note">Alternativní text čtou čtečky obrazovky pro nevidomé, na stránce se nezobrazuje.
+                            Reklamu vložila reklamní síť, ne redakce PROUD.</p>
+                    </div>
+                    <div class="gad-panel" data-view="stopped" hidden>
+                        <p class="gad-by">Reklama byla zavřena.</p>
+                        <p class="gad-note">Tuto reklamu už nebudete vidět.</p>
+                        <button type="button" class="gad-btn" data-ad="back">Zpět</button>
                     </div>
                 </div>
             </aside>`;
     }
 
+    /** Iniciály do avataru: první písmena prvních dvou slov („Martina K.“ → MK) */
     function initials(name) {
-        const words = name.replace(/[^\p{L} ]/gu, ' ').trim().split(/\s+/);
-        return words.slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
+        const slova = name.split(/[\s._]+/);
+        let vysledek = '';
+        for (const slovo of slova) {
+            if (slovo && vysledek.length < 2) vysledek += slovo[0];
+        }
+        return vysledek.toUpperCase();
     }
 
     function renderComment(k, reply) {
@@ -120,7 +140,10 @@
     }
 
     function renderDiscussion(list) {
-        const count = list.reduce((n, k) => n + 1 + (k.odpovedi || []).length, 0);
+        let count = 0;
+        for (const k of list) {
+            count += 1 + (k.odpovedi ? k.odpovedi.length : 0);
+        }
         return `
             <section class="diskuze" aria-labelledby="diskuzeTitle">
                 <div class="diskuze-head">
@@ -235,30 +258,29 @@
         document.dispatchEvent(new CustomEvent(name, { detail: { inject: el.dataset.inject === '1' } }));
     }
 
-    /** Rozbalí / sbalí cíl; vrací true, když se právě rozbalil */
-    function toggle(button, target, labels) {
-        const open = target.hidden;
-        target.hidden = !open;
-        button.setAttribute('aria-expanded', String(open));
-        if (labels) button.textContent = open ? labels[1] : labels[0];
-        return open;
+    /** Přepne panel reklamy (menu / proč / zavřeno); null = zpět na reklamu */
+    function showAdView(ad, view) {
+        ad.querySelectorAll('.gad-panel').forEach((p) => { p.hidden = p.dataset.view !== view; });
+        ad.classList.toggle('gad-open', !!view);
     }
 
     document.addEventListener('click', (e) => {
         const t = e.target;
 
-        const ad = t.closest('.ad');
+        const ad = t.closest('.gad');
         if (ad) {
-            const info = ad.querySelector('.ad-info');
-            const btn = ad.querySelector('.ad-info-btn');
-            const report = t.closest('[data-ad="report"]');
-            if (t.closest('.ad-info-btn')) {
-                if (toggle(btn, info)) emit('proud:ad-info', ad);
-            } else if (t.closest('[data-ad="close"]')) {
-                toggle(btn, info);
-            } else if (report) {
-                report.textContent = 'Nahlášeno, děkujeme';
-                report.disabled = true;
+            const action = t.closest('[data-ad]');
+            if (!action) return;
+            const krok = action.dataset.ad;
+            if (krok === 'menu') {
+                showAdView(ad, 'menu');
+            } else if (krok === 'why') {
+                showAdView(ad, 'why');
+                emit('proud:ad-info', ad);
+            } else if (krok === 'stop') {
+                showAdView(ad, 'stopped');
+            } else {
+                showAdView(ad, null);   // zpět na reklamu
             }
             return;
         }

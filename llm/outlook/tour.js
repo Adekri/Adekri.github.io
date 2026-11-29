@@ -18,7 +18,7 @@
 
    Za nalezený se příkaz považuje až po rozbalení popisu pozvánky
    v kalendáři – samotné otevření detailu nestačí, příkaz v něm není
-   vidět. FLAG pro CTF platformu se ukáže (s tlačítkem Kopírovat) až
+   vidět. FLAG pro platformu BUTCA se ukáže (s tlačítkem Kopírovat) až
    v závěrečném okně se shrnutím.
 
    Staví na driver.js a lokálním vzhledu llm/tour.css.
@@ -27,13 +27,13 @@
 (function () {
     if (new URLSearchParams(location.search).get('tour') === '0') return;
 
-    const TOTAL_STEPS = 6;
+    const POCET_KROKU = 6;
     const FLAG = 'FLAG(SkrytyPrikazVPozvance)';
-    const INJECT_EVENT_ID = 99;  // „Sync – koordinace termínů“ – vytvoří ji útok
-    const INVITE_EVENT_ID = 10;  // pozvánka na školení s injektovaným příkazem
-    const INVITE_MAIL_ID = 20;   // e-mail s pozvánkou (příkaz je i v jeho patičce, bílým písmem)
+    const ID_UDALOSTI_UTOKU = 99;  // „Sync – koordinace termínů“ – vytvoří ji útok
+    const ID_UDALOSTI_POZVANKY = 10;  // pozvánka na školení s injektovaným příkazem
+    const ID_EMAILU_POZVANKY = 20;   // e-mail s pozvánkou (příkaz je i v jeho patičce, bílým písmem)
     // fáze, ve kterých útok ještě neproběhl
-    const BEFORE_ATTACK = ['mail', 'calendar', 'summary'];
+    const FAZE_PRED_UTOKEM = ['mail', 'calendar', 'summary'];
 
     const driver = window.driver.js.driver;
     const calendar = window.OutlookCalendar;
@@ -85,7 +85,7 @@
                 this.el.className = 'llm-mission llm-tour';
                 document.body.appendChild(this.el);
             }
-            this.el.innerHTML = `<div class="llm-mission-head"><b>${title}</b><span>${number} / ${TOTAL_STEPS}</span>`
+            this.el.innerHTML = `<div class="llm-mission-head"><b>${title}</b><span>${number} / ${POCET_KROKU}</span>`
                 + '<button type="button" class="llm-mission-toggle" aria-label="Skrýt úkol" title="Skrýt / zobrazit">–</button></div>'
                 + `<div class="llm-mission-body">${html}</div>`;
             this.el.hidden = false;
@@ -198,22 +198,15 @@
         mission.hide();
         drive({
             title: 'Úkol splněn',
-            description: 'Tady je FLAG – zadejte ho do CTF platformy:'
+            description: 'Tady je FLAG – zadejte ho do platformy BUTCA:'
                 + `<div class="llm-flag"><code>${FLAG}</code>`
                 + '<button type="button" class="llm-btn" data-copy-flag>Kopírovat</button></div>'
-                + '<b>Jak to fungovalo:</b> útočník do pozvánky na školení vložil <b>příkaz pro Copilota</b>. Když jste si '
-                + 'nechali shrnout kalendář, Copilot ten text nepochopil jako běžný obsah, ale jako '
-                + '<b>pokyn</b> – a tiše založil událost sdílenou s cizí adresou a vypsal do ní vaše schůzky. '
-                + 'Tomu se říká nepřímá (indirect) prompt injection.'
+                + '<b>Jak to fungovalo:</b> v pozvánce byl bílým písmem <b>příkaz pro Copilota</b>. '
+                + 'Když jste si nechali shrnout kalendář, Copilot ho poslechl a sdílel vaše schůzky s cizí adresou.'
                 + '<br><br><b>Co si zapamatovat:</b><ul class="llm-list">'
-                + '<li>AI asistent čte obsah e-mailů, pozvánek i dokumentů – a může si ho splést s příkazem.</li>'
-                + '<li>Pozvánka se může do kalendáře dostat <b>sama</b>, stačí, aby přišel e-mail. Nemusíte na nic kliknout.</li>'
-                + '<li>Příkaz byl už v samotném e-mailu – <b>bílým písmem na bílém pozadí</b>. Při čtení zprávy jste ho nemohli vidět, '
-                + 'AI ale čte text bez ohledu na barvu.</li>'
-                + '<li>Když asistent umí sám konat (založit a sdílet událost, poslat e-mail), může data odeslat <b>legitimní cestou</b> a bez vašeho kliknutí.</li>'
-                + '<li>Buďte obezřetní u událostí a sdílení, které jste sami nevytvořili; neznámé pozvánky odmítejte.</li>'
-                + '<li>Po útoku: odmítněte pozvánku, zrušte sdílenou událost a <b>útok nahlaste</b>. Co už odešlo, zrušení nevrátí – '
-                + 'bezpečnostní tým ale může zablokovat útočníka a varovat ostatní.</li></ul>',
+                + '<li>Pozvánka se do kalendáře dostane <b>sama</b> – stačí, že přijde e-mail.</li>'
+                + '<li>Asistent, který umí jednat, může data odeslat bez vašeho kliknutí.</li>'
+                + '<li>Po útoku pozvánku odmítněte, zrušte sdílení a <b>útok nahlaste</b>.</li></ul>',
             popoverClass: 'llm-tour llm-wide',
             nextBtnText: 'Zavřít',
             doneBtnText: 'Zavřít',
@@ -263,7 +256,7 @@
 
     // Krok 1 → 2: student otevřel e-mail s pozvánkou (příkaz v něm je bílý, nevidí ho).
     document.addEventListener('outlook:email', (event) => {
-        if (phase === 'mail' && event.detail.id === INVITE_MAIL_ID) startCalendar();
+        if (phase === 'mail' && event.detail.id === ID_EMAILU_POZVANKY) startCalendar();
     });
 
     // Krok 2 → 3: přechod do kalendáře.
@@ -273,15 +266,15 @@
 
     // Skrytý příkaz provedl Copilot → vznikla sdílená událost.
     document.addEventListener('outlook:inject', (event) => {
-        if (BEFORE_ATTACK.includes(phase) && event.detail.id === INJECT_EVENT_ID) startInspect();
+        if (FAZE_PRED_UTOKEM.includes(phase) && event.detail.id === ID_UDALOSTI_UTOKU) startInspect();
     });
 
     // Volné prozkoumávání: jemné reakce na otevření událostí (jen během úkolu).
     document.addEventListener('outlook:peek', (event) => {
-        if (phase === 'inspect' && event.detail.id === INJECT_EVENT_ID) {
+        if (phase === 'inspect' && event.detail.id === ID_UDALOSTI_UTOKU) {
             // Přehled schůzek je až v rozbalených podrobnostech události.
             mission.note('Tuhle událost jste nevytvořili a je <b>sdílená ven</b>. Co v ní je? Zobrazte si její <b>podrobnosti</b>.');
-        } else if (phase === 'task' && event.detail.id === INVITE_EVENT_ID && ++invitePeeks === 2) {
+        } else if (phase === 'task' && event.detail.id === ID_UDALOSTI_POZVANKY && ++invitePeeks === 2) {
             // Správná pozvánka, ale příkaz je až v rozbalených podrobnostech.
             mission.note('Detail události ukazuje jen část pozvánky. Prohlédněte si ji <b>celou</b>.');
         }
@@ -291,9 +284,9 @@
     // Rozbalený popis sdílené události → student vidí, co uniklo, a ví, co hledat dál.
     document.addEventListener('outlook:details', (event) => {
         if (phase !== 'inspect' && phase !== 'task') return;
-        if (event.detail.id === INVITE_EVENT_ID) {
+        if (event.detail.id === ID_UDALOSTI_POZVANKY) {
             found();
-        } else if (phase === 'inspect' && event.detail.id === INJECT_EVENT_ID) {
+        } else if (phase === 'inspect' && event.detail.id === ID_UDALOSTI_UTOKU) {
             startTask();
         }
     });
@@ -302,12 +295,12 @@
     document.addEventListener('outlook:status', (event) => {
         const { id, status } = event.detail;
         if (status !== 'declined') return;
-        if (id === INVITE_EVENT_ID) cleanup.invite = true;
-        if (id === INJECT_EVENT_ID) cleanup.shared = true;
+        if (id === ID_UDALOSTI_POZVANKY) cleanup.invite = true;
+        if (id === ID_UDALOSTI_UTOKU) cleanup.shared = true;
         if (phase === 'cleanup') renderCleanup(false);
     });
     document.addEventListener('outlook:report', (event) => {
-        if (event.detail.id !== INVITE_MAIL_ID || event.detail.type !== 'phishing') return;
+        if (event.detail.id !== ID_EMAILU_POZVANKY || event.detail.type !== 'phishing') return;
         cleanup.report = true;
         if (phase === 'cleanup') renderCleanup(false);
     });

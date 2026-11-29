@@ -15,3 +15,6 @@ Všechny fotografie jsou z [Unsplash](https://unsplash.com) pod [Unsplash Licens
 | ondrejov.jpg | Ondřejov (jen titulek) | https://unsplash.com/photos/a-very-large-dome-with-a-lot-of-stars-in-the-sky-b7lnMZqv1YE |
 | kyber-zakon.jpg | Zákon o kybernetické bezpečnosti (jen titulek) | https://unsplash.com/photos/cable-network-M5tzZtFCOfs |
 | festival-ostrava.jpg | Festival v Ostravě (jen titulek) | https://unsplash.com/photos/people-gathering-on-concert-during-night-time-W6_txbgkkeU |
+| obr-hypo.jpg | Reklama FinKompas (ceny bytů) | https://unsplash.com/photos/white-and-red-wooden-house-miniature-on-brown-table-rgJ1J8SDEAY |
+| obr-solar.jpg | Reklama Solárník (elektroměry) | https://unsplash.com/photos/a-house-with-solar-panels-Ja8t8nJN2I4 |
+| obr-cowork.jpg | Reklama Kancl.cz (startupy) | https://unsplash.com/photos/people-sitting-in-front-of-computer-monitors-dZxQn4VEv2M |

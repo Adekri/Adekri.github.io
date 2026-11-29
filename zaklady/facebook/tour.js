@@ -101,7 +101,7 @@
         phase = 'adfound';
         mission.hide();
         drive([{
-            element: '#adPost .fb-post-head',
+            element: '#offerPost .fb-post-head',
             popover: {
                 title: 'Výborně',
                 description: 'Poznáte ji podle štítku <b>Sponzorováno</b>. Zaplatit si ji může kdokoli, i podvodník.',
@@ -120,7 +120,7 @@
 
     // Kliknutí na reklamu průvodce nejdřív okomentuje, teprve pak e-shop otevře.
     document.addEventListener('click', (event) => {
-        if (!event.target.closest('.ad-link')) return;
+        if (!event.target.closest('.offer-link')) return;
         if (phase !== 'intro' && phase !== 'find') return;
         event.preventDefault();
         startAdFound();

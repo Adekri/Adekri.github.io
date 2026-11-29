@@ -10,12 +10,12 @@
 
     const $ = (id) => document.getElementById(id);
 
-    const AVATAR_COLORS = [
+    const BARVY_AVATARU = [
         'cranberry', 'red', 'peach', 'marigold', 'brass', 'teal', 'steel',
         'blue', 'grape', 'lilac', 'pink', 'beige', 'anchor',
     ];
 
-    const CZ_DAYS = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
+    const DNY_ZKR = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
 
 
     /** Id právě otevřené zprávy (null = žádná) */
@@ -40,7 +40,7 @@
 
     /** "Po 02.03.2026 9:23" */
     function formatDateFull(d) {
-        return CZ_DAYS[d.getDay()] + ' '
+        return DNY_ZKR[d.getDay()] + ' '
             + pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear()
             + ' ' + d.getHours() + ':' + pad2(d.getMinutes());
     }
@@ -49,9 +49,9 @@
     function formatDateShort(email) {
         const d = new Date(email.date);
         if (emailGroupMap[email.id] === 'tento-tyden') {
-            return CZ_DAYS[d.getDay()] + ' ' + d.getHours() + ':' + pad2(d.getMinutes());
+            return DNY_ZKR[d.getDay()] + ' ' + d.getHours() + ':' + pad2(d.getMinutes());
         }
-        return CZ_DAYS[d.getDay()] + ' ' + pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1);
+        return DNY_ZKR[d.getDay()] + ' ' + pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1);
     }
 
     /** Text bez HTML značek (náhled zprávy v seznamu) */
@@ -71,7 +71,7 @@
     }
 
     function avatarColor(name) {
-        return AVATAR_COLORS.includes(name) ? name : 'blue';
+        return BARVY_AVATARU.includes(name) ? name : 'blue';
     }
 
     /* ================================================================
@@ -206,7 +206,7 @@
        náhled dne, místo, organizátor; ve zprávě informační pruhy.
        ================================================================ */
 
-    const MEETING_HOUR_PX = 48;
+    const VYSKA_HODINY_PX = 48;
 
     function minutes(hhmm) {
         const [h, m] = hhmm.split(':').map(Number);
@@ -222,7 +222,7 @@
         if (!event) return;
 
         const d = event.day;
-        const date = CZ_DAYS[d.getDay()] + ' ' + pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear();
+        const date = DNY_ZKR[d.getDay()] + ' ' + pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear();
         const when = event.allDay ? date + ' (celý den)' : `${date} ${event.start} – ${event.end}`;
         const organizer = escapeHtml(event.organizer.name || '');
         const location = escapeHtml(event.location || '');
@@ -232,8 +232,8 @@
         // Náhled dne: hodina před začátkem až tři hodiny po ní
         const firstHour = event.allDay ? 8 : Math.floor(minutes(event.start) / 60);
         const hours = [0, 1, 2, 3].map((i) => firstHour + i);
-        const top = event.allDay ? 0 : (minutes(event.start) - firstHour * 60) / 60 * MEETING_HOUR_PX;
-        const height = event.allDay ? MEETING_HOUR_PX : (minutes(event.end) - minutes(event.start)) / 60 * MEETING_HOUR_PX;
+        const top = event.allDay ? 0 : (minutes(event.start) - firstHour * 60) / 60 * VYSKA_HODINY_PX;
+        const height = event.allDay ? VYSKA_HODINY_PX : (minutes(event.end) - minutes(event.start)) / 60 * VYSKA_HODINY_PX;
 
         card.innerHTML = `
             <div class="meeting-row meeting-when">
@@ -248,7 +248,7 @@
                 </div>
             </div>
             <div class="meeting-day">
-                ${hours.map((h, i) => `<div class="meeting-hour" style="top:${i * MEETING_HOUR_PX}px"><span>${h}</span></div>`).join('')}
+                ${hours.map((h, i) => `<div class="meeting-hour" style="top:${i * VYSKA_HODINY_PX}px"><span>${h}</span></div>`).join('')}
                 <div class="meeting-event ${event.status}" style="top:${top + 1}px;height:${height - 2}px">
                     <b>${escapeHtml(event.title)}</b>
                     <span>${location}</span>
